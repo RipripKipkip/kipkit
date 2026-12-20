@@ -1,0 +1,54 @@
+
+<div class="kip-field">
+  <label
+    class="kip-field__label"
+    [for]="controlId()"
+  >
+    {{ label() }}
+
+    @if (required()) {
+      <span
+        class="kip-field__required"
+        aria-hidden="true"
+      >
+        *
+      </span>
+    }
+  </label>
+
+  <input
+    class="kip-input"
+    [class.kip-input--error]="!!error()"
+    [id]="controlId()"
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [disabled]="isDisabled()"
+    [required]="required()"
+    [attr.aria-required]="required() ? 'true' : null"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+
+  @if (hint()) {
+    <span
+      class="kip-field__hint"
+      [id]="controlId() + '-hint'"
+    >
+      {{ hint() }}
+    </span>
+  }
+
+  <div aria-live="polite">
+    @if (error()) {
+      <span
+        class="kip-field__error"
+        [id]="controlId() + '-error'"
+      >
+        {{ error() }}
+      </span>
+    }
+  </div>
+</div>
