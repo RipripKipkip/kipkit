@@ -62,3 +62,59 @@
 .kip-rounded-lg {
   border-radius: var(--kip-radius-lg);
 }
+
+
+/* =========================================
+   FLEXBOX
+   ========================================= */
+
+.kip-flex-col {
+  flex-direction: column;
+}
+
+.kip-flex-row {
+  flex-direction: row;
+}
+
+.kip-flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   GRID
+   ========================================= */
+
+.kip-grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.kip-grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kip-grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kip-grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+// Tablettes et écrans plus larges (768px)
+@media (min-width: 48rem) {
+  .kip-md-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kip-md-grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kip-md-flex-row {
+    flex-direction: row;
+  }
+}
