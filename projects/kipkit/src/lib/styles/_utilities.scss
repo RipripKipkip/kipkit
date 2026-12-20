@@ -1,0 +1,64 @@
+
+/* =========================================
+   KIPKIT — UTILITIES
+   ========================================= */
+
+/* Display */
+.kip-flex {
+  display: flex;
+}
+
+.kip-inline-flex {
+  display: inline-flex;
+}
+
+.kip-grid {
+  display: grid;
+}
+
+.kip-hidden {
+  display: none;
+}
+
+/* Alignment */
+.kip-items-center {
+  align-items: center;
+}
+
+.kip-justify-center {
+  justify-content: center;
+}
+
+.kip-justify-between {
+  justify-content: space-between;
+}
+
+/* Spacing */
+.kip-gap-2 {
+  gap: var(--kip-space-2);
+}
+
+.kip-gap-4 {
+  gap: var(--kip-space-4);
+}
+
+.kip-p-2 {
+  padding: var(--kip-space-2);
+}
+
+.kip-p-4 {
+  padding: var(--kip-space-4);
+}
+
+/* Border radius */
+.kip-rounded-sm {
+  border-radius: var(--kip-radius-sm);
+}
+
+.kip-rounded-md {
+  border-radius: var(--kip-radius-md);
+}
+
+.kip-rounded-lg {
+  border-radius: var(--kip-radius-lg);
+}
