@@ -17,7 +17,7 @@
   }
 
   &__required {
-    color: var(--kip-danger);
+    color: var(--kip-error-text, var(--kip-danger));
   }
 
   &__hint {
@@ -27,7 +27,7 @@
   }
 
   &__error {
-    color: var(--kip-danger);
+    color: var(--kip-error-text, var(--kip-danger));
     font-size: var(--kip-font-size-xs);
   }
 }
@@ -65,7 +65,7 @@
   }
 
   &--error {
-    border-color: var(--kip-danger);
+    border-color: var(--kip-error-text, var(--kip-danger));
   }
 
   &:disabled {
