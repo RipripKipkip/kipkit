@@ -3,9 +3,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  forwardRef,
   input,
-  model
+  model,
+  signal
 } from '@angular/core';
+
+import {
+  ControlValueAccessor,
+  NG_VALUE_ACCESSOR
+} from '@angular/forms';
 
 let nextInputId = 0;
 
@@ -21,9 +28,16 @@ export type InputType =
   selector: 'kip-input',
   templateUrl: './input.html',
   styleUrl: './input.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => Input),
+      multi: true
+    }
+  ]
 })
-export class Input {
+export class Input implements ControlValueAccessor {
   readonly label = input('Champ');
   readonly placeholder = input('');
   readonly type = input<InputType>('text');
@@ -35,8 +49,13 @@ export class Input {
 
   readonly hint = input('');
   readonly error = input('');
-
   readonly id = input('');
+
+  private readonly formDisabled = signal(false);
+
+  readonly isDisabled = computed(
+    () => this.disabled() || this.formDisabled()
+  );
 
   private readonly generatedId = `kip-input-${++nextInputId}`;
 
@@ -45,19 +64,47 @@ export class Input {
   );
 
   readonly describedBy = computed(() => {
-    if (this.error()) {
-      return `${this.controlId()}-error`;
-    }
+    const ids: string[] = [];
 
     if (this.hint()) {
-      return `${this.controlId()}-hint`;
+      ids.push(`${this.controlId()}-hint`);
     }
 
-    return null;
+    if (this.error()) {
+      ids.push(`${this.controlId()}-error`);
+    }
+
+    return ids.length ? ids.join(' ') : null;
   });
+
+  private onChange: (value: string) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  writeValue(value: string | null): void {
+    this.value.set(value ?? '');
+  }
+
+  registerOnChange(fn: (value: string) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
+  }
 
   onInput(event: Event): void {
     const element = event.target as HTMLInputElement;
-    this.value.set(element.value);
+    const newValue = element.value;
+
+    this.value.set(newValue);
+    this.onChange(newValue);
+  }
+
+  onBlur(): void {
+    this.onTouched();
   }
 }

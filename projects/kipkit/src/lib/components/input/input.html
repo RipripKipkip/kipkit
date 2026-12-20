@@ -7,7 +7,12 @@
     {{ label() }}
 
     @if (required()) {
-      <span class="kip-field__required">*</span>
+      <span
+        class="kip-field__required"
+        aria-hidden="true"
+      >
+        *
+      </span>
     }
   </label>
 
@@ -18,21 +23,16 @@
     [type]="type()"
     [placeholder]="placeholder()"
     [value]="value()"
-    [disabled]="disabled()"
+    [disabled]="isDisabled()"
     [required]="required()"
+    [attr.aria-required]="required() ? 'true' : null"
     [attr.aria-invalid]="error() ? 'true' : null"
     [attr.aria-describedby]="describedBy()"
     (input)="onInput($event)"
+    (blur)="onBlur()"
   />
 
-  @if (error()) {
-    <span
-      class="kip-field__error"
-      [id]="controlId() + '-error'"
-    >
-      {{ error() }}
-    </span>
-  } @else if (hint()) {
+  @if (hint()) {
     <span
       class="kip-field__hint"
       [id]="controlId() + '-hint'"
@@ -40,4 +40,15 @@
       {{ hint() }}
     </span>
   }
+
+  <div aria-live="polite">
+    @if (error()) {
+      <span
+        class="kip-field__error"
+        [id]="controlId() + '-error'"
+      >
+        {{ error() }}
+      </span>
+    }
+  </div>
 </div>
