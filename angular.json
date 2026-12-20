@@ -15,7 +15,14 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/kipkit/tsconfig.lib.json"
+            "tsConfig": "projects/kipkit/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "**/*.scss",
+                "input": "projects/kipkit/src/lib/styles",
+                "output": "styles"
+              }
+            ]
           },
           "configurations": {
             "production": {},
