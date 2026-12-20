@@ -1,0 +1,16 @@
+
+// Thèmes
+@use './themes/light';
+@use './themes/dark';
+
+// Fondations
+@use './spacing';
+@use './typography';
+
+:root {
+  // Arrondis
+  --kip-radius-sm: 0.25rem;
+  --kip-radius-md: 0.5rem;
+  --kip-radius-lg: 1rem;
+  --kip-radius-full: 9999px;
+}

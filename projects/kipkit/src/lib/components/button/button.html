@@ -1,0 +1,15 @@
+<button
+  class="kip-button"
+  [class.kip-button--primary]="variant() === 'primary'"
+  [class.kip-button--secondary]="variant() === 'secondary'"
+  [class.kip-button--danger]="variant() === 'danger'"
+  [type]="type()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading()"
+>
+  @if (loading()) {
+    <span>Chargement...</span>
+  } @else {
+    <ng-content />
+  }
+</button>
