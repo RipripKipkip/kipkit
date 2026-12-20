@@ -1,0 +1,27 @@
+
+:root {
+  // Familles de polices
+  --kip-font-family: system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  // Tailles de texte
+  --kip-font-size-xs: 0.75rem;
+  --kip-font-size-sm: 0.875rem;
+  --kip-font-size-md: 1rem;
+  --kip-font-size-lg: 1.125rem;
+  --kip-font-size-xl: 1.25rem;
+  --kip-font-size-2xl: 1.5rem;
+  --kip-font-size-3xl: 1.875rem;
+  --kip-font-size-4xl: 2.25rem;
+
+  // Graisses
+  --kip-font-weight-regular: 400;
+  --kip-font-weight-medium: 500;
+  --kip-font-weight-semibold: 600;
+  --kip-font-weight-bold: 700;
+
+  // Hauteurs de ligne
+  --kip-line-height-tight: 1.25;
+  --kip-line-height-normal: 1.5;
+  --kip-line-height-relaxed: 1.75;
+}

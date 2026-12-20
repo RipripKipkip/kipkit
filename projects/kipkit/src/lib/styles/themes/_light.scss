@@ -1,0 +1,24 @@
+
+:root,
+[data-theme="light"] {
+  // Couleurs principales
+  --kip-primary: #009688;
+  --kip-primary-hover: #00796b;
+  --kip-on-primary: #ffffff;
+
+  // Couleurs sémantiques
+  --kip-success: #15803d;
+  --kip-warning: #b45309;
+  --kip-danger: #b42318;
+  --kip-danger-hover: #912018;
+
+  // Surfaces et texte
+  --kip-background: #ffffff;
+  --kip-surface: #f8f9fa;
+  --kip-text: #242424;
+  --kip-border: #dedee3;
+
+  // États
+  --kip-secondary-hover: #e0f2f1;
+  --kip-focus: #80cbc4;
+}
